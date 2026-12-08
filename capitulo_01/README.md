@@ -154,14 +154,14 @@ Há 2562 segundos em 42 minutos e 42 segundos.
 >>> 2520+42
 2562
 ```
-3. Quantas milhas há em 10 quilômetros? Dica: uma milha equivale a 1,61 quilômetro.
+2. Quantas milhas há em 10 quilômetros? Dica: uma milha equivale a 1,61 quilômetro.
 Em 10km há aproximadamente 6.21 milhas
 ```python
 >>> 10/1.61
 6.211180124223602
 ```
 
-5. Se você correr 10 quilômetros em 42 minutos e 42 segundos, qual é o seu passo médio (tempo por milha em minutos e segundos)? Qual é a sua velocidade média em milhas por hora?
+3. Se você correr 10 quilômetros em 42 minutos e 42 segundos, qual é o seu passo médio (tempo por milha em minutos e segundos)? Qual é a sua velocidade média em milhas por hora?
 Passo médio ´milhas/tempo´ resulta em aproximadamente 6 minutos e 53 segundos por milha
 ```python
 >>> 2562/6.21
