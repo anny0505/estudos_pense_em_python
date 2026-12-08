@@ -147,22 +147,22 @@ OBS: `<stdin>` indica Standard Input (entrada padrão). O Python normalmente ten
 **Exercício 1.2**  
 Inicialize o interpretador do Python e use-o como uma calculadora.  
 1. Quantos segundos há em 42 minutos e 42 segundos?  
-Há 2562 segundos em 42 minutos e 42 segundos.
+Há 2562 segundos em 42 minutos e 42 segundos.  
 ```python
 >>> 42*60
 2520
 >>> 2520+42
 2562
 ```
-2. Quantas milhas há em 10 quilômetros? Dica: uma milha equivale a 1,61 quilômetro.
+2. Quantas milhas há em 10 quilômetros? Dica: uma milha equivale a 1,61 quilômetro.  
 Em 10km há aproximadamente 6.21 milhas
 ```python
 >>> 10/1.61
 6.211180124223602
 ```
 
-3. Se você correr 10 quilômetros em 42 minutos e 42 segundos, qual é o seu passo médio (tempo por milha em minutos e segundos)? Qual é a sua velocidade média em milhas por hora?
-Passo médio ´milhas/tempo´ resulta em aproximadamente 6 minutos e 53 segundos por milha
+3. Se você correr 10 quilômetros em 42 minutos e 42 segundos, qual é o seu passo médio (tempo por milha em minutos e segundos)? Qual é a sua velocidade média em milhas por hora?  
+Passo médio `tempo/milhas` resulta em aproximadamente 6 minutos e 53 segundos por milha  
 ```python
 >>> 2562/6.21
 412.56038647342996
@@ -171,9 +171,12 @@ Passo médio ´milhas/tempo´ resulta em aproximadamente 6 minutos e 53 segundos
 >>> 0.876006441223833*60
 52.56038647342998
 ```
-Velocidade média ´distância/tempo´
+
+Velocidade média `distância/tempo` resulta em aproximadamente 8.73 milhas por hora  
 ```python
+>>> 2562/3600
+0.7116666666666667
+>>> 6.21/0.7116666666666667
+8.725995316159251
 ```
-
-
 ---
