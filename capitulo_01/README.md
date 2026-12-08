@@ -1,16 +1,17 @@
 ## Capítulo 1 - A Jornada do Programa
-Neste capítulo, aprendi sobre como um cientista da computação deve pensar e suas habilidades cruciais, além de conceitos inicais relacionados à programação e Python. O livro tem como objetivo ensinar a pensar como um cientista da computação.
+Neste capítulo, aprendi sobre como um cientista da computação deve pensar e suas habilidades cruciais, além de conceitos iniciais relacionados à programação em Python. O livro tem como objetivo ensinar a pensar como um cientista da computação.  
+
 
 **Algumas descobertas**
-* Resolução de Problemas: Habilidade principal em que se aprende a arte de formular problemas, elaborar soluções criativas e conseguir expressar essa solução de formar clara.
+* Resolução de Problemas: Habilidade principal em que se aprende a arte de formular problemas, elaborar soluções criativas e conseguir expressar essa solução de forma clara.
 * Programar é uma habilidade útil, mas serve, sobretudo, para exercitar a capacidade de Resolução de Problemas.
 * Python é uma linguagem interpretada: um interpretador vai "traduzir" o código escrito na linguagem de alto nível para uma linguagem de baixo nível que o computador entende (0 e 1).
-* Linguagens naturais servem para classificar os idiomas falados. Caractéristicas: redundância, dependente do contexto, cheia de metáforas
+* Linguagens naturais servem para classificar os idiomas falados. Caractéristicas: redundância, dependente do contexto, cheia de metáforas.
 * Linguagens formais são usadas para aplicações específicas. Linguagem de programação é usada para denotar tarefas computacionais. São claras, sem redundância e independem da interpretação de fatores externos.
 
 ### O que é um programa?
-**Programa:** conjunto de instruções que descrevem o passo a passo que o computador deve seguir para realizar um objetivo ou tarefa  
-**Instrução:** é um comando unitário que o computador executa
+**Programa:** conjunto de instruções que descrevem o passo a passo que o computador deve seguir para realizar um objetivo ou tarefa.  
+**Instrução:** é um comando unitário que o computador executa.
 
 Qualquer programa de computador, por mais complicado que seja pode ser "quebrado" em pequenas partes e simplificado de tal forma que encontramos as seguintes instruções:  
 **entrada** --> instruções que recebem dados, seja do teclado, de arquivos, ou de outros dispositivos  
@@ -20,8 +21,11 @@ Qualquer programa de computador, por mais complicado que seja pode ser "quebrado
 **repetição** --> instruções que se repetem continuamente em um laço enquanto a condição de parada não é satisfeita (automatiza tarefas repetitivas)  
 
 ### O primeiro programa
-``print("Hello, World")`` ==> instrução que imprime a mensagem **Hello, World** na tela  
-print() é uma função. Reconhecemos uma função por causa dos parênteses (mais aprofundado no capítulo 2)
+```python
+print("Hello, World")
+```
+instrução que imprime a mensagem **Hello, World** na tela  
+print() é uma função. Reconhecemos uma função por causa dos parênteses (mais aprofundado no capítulo 3)
 
 ### Operadores Aritméticos
 * soma (+) ==> 2+2 = 4
@@ -49,11 +53,96 @@ Arte de encontrar e solucionar erros (bugs) encontrados nos algoritmos de progra
 Sempre que estiver testando um novo recurso, você deve tentar fazer erros. Por exemplo, no programa “Hello, World!”, o que acontece se omitir uma das aspas? E se omitir ambas? E se você soletrar a instrução print de forma errada?  
 Este tipo de experimento ajuda a lembrar o que foi lido; também ajuda quando você estiver programando, porque assim conhecerá o significado das mensagens de erro. É melhor fazer erros agora e de propósito que depois e acidentalmente.  
 1. Em uma instrução print, o que acontece se você omitir um dos parênteses ou ambos?  
+Quando faço essa ação no terminal, interpretador entende como código incompleto e aguarda o término:
+```python
+>>> print("oi"
+...
+```
+
+No entanto, quando estou em um ambiente de desenvolvimento como o VS Code, a resposta é diferente, o interpretador entende que eu esqueci de fechar o parêntese e retorna um erro de sintaxe:
+```python
+    print("oi"
+         ^
+SyntaxError: '(' was never closed
+```
+
+Quando eu omito os dois parênteses no terminal, o interpretador retorna um erro de sintaxe e sugere a correção usando os parênteses ao chamar a função print(...)
+```python
+>>> print "oi"
+  File "<stdin>", line 1
+    print "oi"
+    ^^^^^^^^^^
+SyntaxError: Missing parentheses in call to 'print'. Did you mean print(...)?
+
+```
+
 2. Se estiver tentando imprimir uma string, o que acontece se omitir uma das aspas ou ambas?  
+Interpretador espera o par que combine com as aspas duplas e retorna erro de sintaxe. É como se eu não tivesse terminado corretamente o comando:
+```python
+>>> print("oi)
+  File "<stdin>", line 1
+    print("oi)
+          ^
+SyntaxError: unterminated string literal (detected at line 1)
+```
+
+Quando eu omito ambas as aspas, o interpretador retorna um NameError. Esse erro ocorre quando tentamos usar uma variável que não existe no código. O interpretador leu meu código e acha que `oi` é uma variável por falta de aspas para indicar que é uma string. Então basicamente, eu estou pedindo para que o Python imprima um valor que supostamente está armazenado na variável `oi`, mas ela não foi definida por mim no código.
+```python
+>>> print(oi)
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+NameError: name 'oi' is not defined
+```
+
 3. Você pode usar um sinal de menos para fazer um número negativo como -2. O que acontece se puser um sinal de mais antes de um número? E se escrever assim: 2++2?  
+Não ocorre erro algum ao colocar um sinal de mais antes de um número, pois mais à esquerda simboliza número positivo:
+```python
+>>> +2
+2
+```
+
+A soma ocorre normalmente, pois o segundo sinal de mais serve como uma espécie de sinalização do sinal positivo do número 2 à direita:
+```python
+>>> 2 ++ 2
+4
+```
+
+Para ficar mais claro, observe como o interpretador se comporta na operação abaixo. Ocorre uma subtração. Assim como na matemática, a soma de um número positivo com um número negativo provoca uma subtração:
+```python
+>>> 2 +-2
+0
+```
+
 4. Na notação matemática, zeros à esquerda são aceitáveis, como em 02. O que acontece se você tentar usar isso no Python?  
+Erro de sintaxe que ocorre para reduzir redundância. Historicamente se usava 0 à esquerda para números da base octal. Devido a confusão das pessoas que viam o 010 como número 10 e não 8, o Python determinou a ilegalidade do 0 à esquerda se não houver prefixo o:
+```python
+>>> 02
+  File "<stdin>", line 1
+    02
+    ^
+SyntaxError: leading zeros in decimal integer literals are not permitted; use an 0o prefix for octal integers
+```
+
 5. O que acontece se você tiver dois valores sem nenhum operador entre eles?  
-**Respostas em:** [print_erros.py](./print_erros.py)
+Caso eu tente imprimir esses valores, o interpretador não entende o que fazer com esses números. Espera operador ou separador entre os dois valores:
+```python
+>>> print(2 2)
+  File "<stdin>", line 1
+    print(2 2)
+          ^^^
+SyntaxError: invalid syntax. Perhaps you forgot a comma?
+```
+
+Caso eu digite o número normalmente, sem imprimir, ocorre erro de sintaxe:
+```python
+>>> 2 2
+  File "<stdin>", line 1
+    2 2
+      ^
+SyntaxError: invalid syntax
+```
+
+OBS: `<stdin>` indica Standard Input (entrada padrão). O Python normalmente tenta retornar o arquivo em que o erro ocorreu, quando os comandos são testados no terminal, o interpretador usa essa abreviação para indicar que o código veio diretamente do teclado.  
 
 **Exercício 1.2**  
 Inicialize o interpretador do Python e use-o como uma calculadora.  
