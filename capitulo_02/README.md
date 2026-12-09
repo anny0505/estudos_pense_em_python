@@ -71,3 +71,4 @@ Há 3 tipos de erros em programação.
 - **Erro semântico:** O programa executa normalmente, mas a saída não é a esperada. O erro está na lógica do programa. Normalmente são um pouco mais complicados por exigir que o cientista da computação faça uma espécie de engenharia reversa para descobrir, a partir do resultado, o que deu errado.
 
 ---
+- **Teste do Modo Script:** O código sem `print()` é executado sem erros, mas não exibe nada na tela. Veja a solução completa em [`teste_modo_script.py`](./teste_modo_script.py).
