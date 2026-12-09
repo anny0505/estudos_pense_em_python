@@ -1,44 +1,73 @@
-## Capítulo 2: Variáveis, expressões e instruções
+## Capítulo 2 - Variáveis, expressões e instruções
+Saber manipular variáveis é algo muito importante e usado na construção de programas de computador.  
+Uma variável é um nome que aponta para um determinado valor.  
 
-Saber manipular variáveis é algo muito importante e usado na construção de programas de computador. Uma variável é um nome que armazena um determinado valor.
-
-**Nomes de variáveis:** É recomendado usar nomes descritivos, pois explicam para que aquele valor será usado. Em Python, a convenção é usar letras minúsculas e underline (`_`) para separar palavras em nomes compostos (padrão *snake_case*). Também é possível o uso de números.
+**Nomes de variáveis:** É recomendado usar nomes descritivos em suas variáveis, pois explicam para que aquele valor será usado.  
+Em Python, a convenção é usar letras minúsculas e underline para separar palavras em nomes compostos (snake_case). Também é possível o uso de números ao nomear uma variável.
 
 **Restrições:**
-- Não pode começar com número.
-- Não pode ser uma palavra reservada da linguagem.
-- Não pode ter outros símbolos além do `_`.
+- Não pode começar com número
+- Não pode ser palavras reservadas da linguagem
+- Não pode ter outros símbolos além do `_`
 
-> **OBS:** Se usar um nome considerado ilegal ao nomear uma variável, recebo um `SyntaxError`.
+>**OBS**: se eu usar um nome considerado ilegal ao nomear uma variável, eu recebo erro de sintaxe.  
 
-### Palavras reservadas (palavras-chave)
-São palavras que o interpretador usa para identificar a estrutura do código, por exemplo `if`. Não é preciso decorá-las, pois ao usar um ambiente de desenvolvimento (IDE), elas recebem uma cor diferente.
+**Palavras reservadas (palavras-chave):** São palavras que o interpretador usa para identificar a estrutura do código, por exemplo `if`. Não é preciso decorá-las, pois ao usar um ambiente de desenvolvimento (IDE), elas recebem uma cor diferente.
 
-### Instrução e Expressão
-* **Instrução:** É uma ação que o interpretador executa. Exemplo: `print("Olá, Mundo")` diz ao interpretador para exibir a string na tela. Instruções não possuem valores.
-* **Instrução de atribuição:** Acontece quando declaramos uma variável e atribuímos um valor a ela (`nome = "Leo"`).
-* **Expressão:** Envolve números, variáveis e operadores combinados (`5`, `2 + 3`, `x + 3`). O interpretador calcula a expressão para encontrar um valor. No modo script, uma expressão isolada não produz saída visível; é preciso usar `print()` para exibir o resultado.
+### Instrução
+É uma ação que o interpretador executa. Como por exemplo, a instrução `print("Olá, Mundo")` diz ao interpretador para exibir a string `"Olá, Mundo"` na tela.
+
+### Instrução de atribuição
+Acontece quando declaramos uma variável e atribuimos um valor a ela. Exemplo:
+```python
+nome = "Leo"
+idade = 13
+```
+
+Instruções não possuem valores, ao contrário das expressões.
+
+### Expressão
+Envolvem números, variáveis e operadores combinados. Um valor é uma expressão, e uma variável também. Exemplo:
+```python
+5
+2 + 3
+X + 3
+```
+
+O interpretador vai calcular as expressões e encontrar o valor correspondente a ela. No modo script, a expressão por si só não produz um resultado visível, é necessário aliá-la à instrução `print()` para visualizar o resultado encontrado.
 
 ### Modo Script
-O script é um arquivo `.py` que armazena o código escrito para que o interpretador execute as instruções em sequência. É usado quando os códigos começam a ficar mais complexos e longos.
+O script é um arquivo `.py` que armazena o código escrito. É uma forma de usar o interpretador, que vai executar as instruções armazenadas nesse arquivo. É usado quando os códigos começam a ficar mais complexos e mais longos. Cada instrução é executada em sequência.
 
 ### Ordem de operações
-Seguem o padrão **PEMDAS**:
+Como nas operações matemáticas, seguem o padrão PEMDAS.
+**Para visualizar melhor:**
 1. **P**arênteses (executados primeiro e usados para organizar expressões).
 2. **E**xponenciação (`**`).
 3. **M**ultiplicação (`*`) e **D**ivisão (`/`).
-4. **A**dição (`+`) e **S**ubtração (`-`).
-
-*(Operadores de mesma prioridade são avaliados da esquerda para a direita).*
+4. **A**dição (`+`) e **S**ubtração (`-`).  
+>OBS: Quando aparecem operações com mesma ordem de precedência, o interpretador vai executar da esquerda para a direita
 
 ### Operações com Strings
-* **Concatenação (`+`):** Junta strings em ordem. Exemplo: `"Tuba" + "rão"` resulta em `"Tubarão"`.
-* **Repetição (`*`):** Repete a string. Exemplo: `"oi" * 3` resulta em `"oioioi"`.
+O operador `+` é usado para concatenar strings. Exemplo:
+```python
+"Tuba" + "rão"  # Tubarão
+```
+
+O operador `*` também é usado, mas para repetição de Strings. Exemplo:
+```python
+"oi" * 3  # "oioioi"
+```
+
+A ordem dos elementos na concatenação de Strings importa.
 
 ### Comentários
-Ajudam a explicar partes do código ou documentar algo que não parece óbvio. Em Python, são sinalizados por `#` e tudo o que estiver na linha após esse símbolo é ignorado pelo interpretador.
+Os comentários em linguagem de programação ajudam a explicar o que alguma parte do código está fazendo ou documentar algo que não parece óbvio. É um mecanismo importante quando outras pessoas além de você vão ler aquele código. Em Python, são sinalizados por um `#` e tudo o que estiver na linha após esse símbolo é ignorado pelo interpretador.
 
-### Depuração (Tipos de erros)
-* **Erros de sintaxe:** Ocorrem na estrutura escrita do código (como digitar uma instrução errada ou usar uma palavra-chave como variável).
-* **Erros de tempo de execução (Exceções):** Ocorrem apenas enquanto o programa está rodando e interrompem a execução imediatamente. Podem ser tratados no próprio código.
-* **Erro semântico:** O programa executa sem travar, mas a saída não é a esperada por falha na lógica. Exige investigar o resultado para descobrir onde o raciocínio falhou.
+### Depuração
+Há 3 tipos de erros em programação.
+- **Erros de sintaxe:** erros que ocorrem na estrutura do código, na forma escrita. Como o uso de uma instrução escrita errada ou de uma palavra-chave usada como variável.
+- **Erros de tempo de execução:** Também chamados de Exceção, são erros que ocorrem apenas durante a execução do código e que impedem a execução do programa assim que ocorrem. Essas exceções podem ser tratadas no próprio código.
+- **Erro semântico:** O programa executa normalmente, mas a saída não é a esperada. O erro está na lógica do programa. Normalmente são um pouco mais complicados por exigir que o cientista da computação faça uma espécie de engenharia reversa para descobrir, a partir do resultado, o que deu errado.
+
+---
