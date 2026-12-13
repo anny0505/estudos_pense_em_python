@@ -72,3 +72,50 @@ Há 3 tipos de erros em programação.
 
 ---
 - **Teste do Modo Script:** O código sem `print()` é executado sem erros, mas não exibe nada na tela. Veja a solução completa em [`teste_modo_script.py`](./teste_modo_script.py).
+
+### Exercícios 2.1  
+- "Vimos que n = 42 é legal. E 42 = n?"  
+Não, pois produz um erro de sintaxe. O interpretador avisa que não é possível atribuir um valor dessa forma e sugere o uso de outro símbolo como `==` (igual - comparação) ao invés do `=` (operador de atribuição).
+```python
+>>> 42 = n
+  File "<stdin>", line 1
+    42 = n
+    ^^
+SyntaxError: cannot assign to literal here. Maybe you meant '==' instead of '='?  
+```  
+
+- "Ou x = y = 1?"  
+Não ocorre erro, pois o interpretador entende da seguinte forma: Atribua à variável x o valor armazenado na variável y que é 1. Tanto x quanto y possuem o mesmo valor.
+```python
+>>> x = y = 1
+>>> print(x)
+1
+>>> print(y)
+1
+```  
+
+- "Em algumas linguagens, cada instrução termina em um ponto e vírgula ;. O que acontece se você puser um ponto e vírgula no fim de uma instrução no Python?"  
+A instrução é executada normalmente, não havendo impacto no código.
+```python
+>>> print(42);
+42
+```  
+
+- "E se puser um ponto no fim de uma instrução?"  
+Ocorre erro de sintaxe por uso indevido de caractere.
+```python
+>>> print(12).
+  File "<stdin>", line 1
+    print(12).
+              ^
+SyntaxError: invalid syntax
+```
+
+- "Em notação matemática é possível multiplicar x e y desta forma: xy. O que acontece se você tentar fazer o mesmo no Python?"  
+xy é interpretado como uma variável que não foi definida no escopo do código. Atenção à recomendação no final "Did you mean: 'x'?". Ela só aparece, pois anteriormente eu havia definido uma variável chamada x durante os testes.
+```python
+>>> xy
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+NameError: name 'xy' is not defined. Did you mean: 'x'?
+```  
