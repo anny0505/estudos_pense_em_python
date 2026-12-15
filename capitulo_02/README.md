@@ -118,4 +118,57 @@ xy é interpretado como uma variável que não foi definida no escopo do código
 Traceback (most recent call last):
   File "<stdin>", line 1, in <module>
 NameError: name 'xy' is not defined. Did you mean: 'x'?
-```  
+```
+ 
+### Exercícios 2.2  
+1. O volume de uma esfera com raio r é 4/3 * π * r³. Qual é o volume de uma esfera com raio 5?  
+Aproximadamente 523.60 unidades cúbicas
+```python
+>>> pi = 3.141592653589793
+>>> 4/3*(pi*(5**3))
+523.5987755982987
+```
+
+2. Suponha que o preço de capa de um livro seja R$ 24,95, mas as livrarias recebem um desconto de 40%. O transporte custa R$ 3,00 para o primeiro exemplar e 75 centavos para cada exemplar adicional. Qual é o custo total de atacado para 60 cópias?  
+O custo total é de R$ 945,45.
+```python
+>>> 24.95*(40/100)
+9.98
+>>> 24.95-9.98
+14.969999999999999
+>>> 14.97*60
+898.2
+>>> (898.20 + 3) + (0.75 * 59)
+945.45
+```
+3. Se eu sair da minha casa às 6:52 e correr 1 quilômetro a um certo passo (8min15s por quilômetro), então 3 quilômetros a um passo mais rápido (7min12s por quilômetro) e 1 quilômetro no mesmo passo usado em primeiro lugar, que horas chego em casa para o café da manhã?  
+O trajeto durou 38 minutos e 6 segundos. Você vai chegar em casa às 7:30:06.
+
+```python
+>>> 15/60
+0.25
+>>> 8+0.25
+8.25
+>>> 8.25*2
+16.5
+>>> 12/60
+0.2
+>>> 7+0.2
+7.2
+>>> 7.2*3
+21.6
+>>> 16.5+21.6
+38.1
+>>> 0.1*60
+6.0
+>>> 6*60
+360
+>>> 360+52
+412
+>>> 412+38.1
+450.1
+>>> 450/60
+7.5
+>>> 0.5*60
+30.0
+```
